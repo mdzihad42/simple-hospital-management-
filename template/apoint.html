@@ -1,0 +1,123 @@
+{% extends 'base.html' %}
+
+{% block body %}
+<!DOCTYPE html>
+<html>
+<style>
+form {
+  border-radius: 5px;
+  background-color: #f2f2f2;
+  padding: 20px;
+}
+
+label {display: block;}
+
+input, select {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  display: inline-block;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  box-sizing: border-box;
+}
+
+input[type=submit] {
+  width: 100%;
+  background-color: #4CAF50;
+  color: white;
+  padding: 14px;
+  margin: 8px 0;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+input[type=submit]:hover {
+  background-color: #45a049;
+}
+table {
+  font-family: Arial, Helvetica, sans-serif;
+  border-collapse: collapse;
+  width: 100%;
+}
+
+td, th {
+  border: 1px solid #ddd;
+  padding: 8px;
+}
+
+tr:nth-child(even){background-color: #f2f2f2;}
+
+tr:hover {background-color: #ddd;}
+
+th {
+  padding-top: 12px;
+  padding-bottom: 12px;
+  text-align: left;
+  background-color: #04AA6D;
+  color: white;
+}
+</style>
+<body>
+
+<h2>appointment_date</h2>
+
+<form action="" method="POST">
+    {% csrf_token %}
+  <label for="lname">patient</label>
+  <select name="patient" id="">
+    <option value="">--select--</option>
+    
+    {% for d in patient_data %}  
+    <option value="{{d.id}}">{{d.name}}-{{d.id}}</option>
+    
+    {% endfor %}
+  </select>
+  <label for="lname">doctor</label>
+   <select name="doctor" id="">
+    <option value="">--select--</option>
+    
+    {% for d in doctor_data %}  
+    <option value="{{d.id}}">{{d.name}}-{{d.id}}</option>
+    
+    {% endfor %}
+  </select>
+  <label for="fname">appointment_date</label>
+  <input type="date" id="fname" name="appointment_date">
+    <label for="status">status</label>
+  <select id="status" name="status">
+    <option value="Pending">Pending</option>
+    <option value="Completed">Completed</option>
+    <option value="Cancelled">Cancelled</option>
+  </select>
+  <input type="submit" value="Submit">
+</form>
+<h1>A Fancy Table</h1>
+
+<table>
+  <tr>
+    <th>patient</th>
+    <th>doctor</th>
+    <th>appointment_date</th>
+    <th>status</th>
+  </tr>
+  
+  {% for i in apoint %}
+    
+  <tr>
+    <td>{{i.patient}}</td>
+    <td>{{i.doctor}}</td>
+    <td>{{i.appointment_date}}</td>
+    <td>{{i.status}}</td>
+  </tr>
+  
+  {% endfor %}
+</table>
+</body>
+</html>
+
+
+
+{% endblock body %}
+    

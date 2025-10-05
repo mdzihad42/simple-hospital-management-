@@ -1,0 +1,122 @@
+{% extends 'base.html' %}
+
+{% block body %}
+<!DOCTYPE html>
+<html>
+<style>
+form {
+  border-radius: 5px;
+  background-color: #f2f2f2;
+  padding: 20px;
+}
+
+label {display: block;}
+
+input[type=text], select {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  display: inline-block;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  box-sizing: border-box;
+}
+
+input[type=submit] {
+  width: 100%;
+  background-color: #4CAF50;
+  color: white;
+  padding: 14px;
+  margin: 8px 0;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+input[type=submit]:hover {
+  background-color: #45a049;
+}
+table {
+  font-family: Arial, Helvetica, sans-serif;
+  border-collapse: collapse;
+  width: 100%;
+}
+
+td, th {
+  border: 1px solid #ddd;
+  padding: 8px;
+}
+
+tr:nth-child(even){background-color: #f2f2f2;}
+
+tr:hover {background-color: #ddd;}
+
+th {
+  padding-top: 12px;
+  padding-bottom: 12px;
+  text-align: left;
+  background-color: #04AA6D;
+  color: white;
+}
+</style>
+<body>
+
+<h2>doctor</h2>
+
+<form action="" method="POST">
+    {% csrf_token %}
+  <label for="fname">name</label>
+  <input type="text" id="fname" name="name" placeholder="Your name..">
+  <label for="specialization">specialization</label>
+  <select id="specialization" name="specialization">
+    <option value="Neurologist">Neurologist</option>
+    <option value="Psychiatrist">Psychiatrist</option>
+    <option value="Pathologist">Pathologist</option>
+  </select>
+    <label for="fname">phone</label>
+  <input type="text" id="fname" name="phone" placeholder="Your phone..">
+
+  <label for="lname">email</label>
+  <input type="text" id="lname" name="email" placeholder="Your last email..">
+  <label for="lname">department</label>
+  <select name="department" id="">
+    <option value="">--select--</option>
+    
+    {% for dept in dept_data %}  
+    <option value="{{dept.id}}">{{dept.id}}-{{dept.name}}-{{dept.location}}</option>
+    
+    {% endfor %}
+  </select>
+  
+  <input type="submit" value="Submit">
+</form>
+<h1>A Fancy Table</h1>
+
+<table>
+  <tr>
+    <th>name</th>
+    <th>specialization</th>
+    <th>phone</th>
+    <th>email</th>
+    <th>department</th>
+  </tr>
+  
+  {% for i in doctor %}
+    
+  <tr>
+    <td>{{i.name}}</td>
+    <td>{{i.specialization}}</td>
+    <td>{{i.phone}}</td>
+    <td>{{i.email}}</td>
+    <td>{{i.department}}</td>
+  </tr>
+  
+  {% endfor %}
+</table>
+</body>
+</html>
+
+
+
+{% endblock body %}
+    
